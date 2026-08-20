@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Torgnole - Jeu de Torgnoles</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="mobile-frame">
+        <div class="mobile-inner">
+    <!-- Écran 1: Accueil et présentation du défi -->
+    <div id="screen-welcome" class="screen active">
+        <div class="background-pattern"></div>
+        <div class="foam-effect"></div>
+        <div class="screen-content">
+            <div class="header-logo">
+                <img src="IMG_0291.png" alt="Logo Torgnole" class="logo-image">
+            </div>
+            
+            <div class="welcome-start-panel">
+                <button class="start-image-button" id="btn-next-welcome" type="button" aria-label="Démarrer le jeu">
+                    <img src="7D8F1AC8-D7FA-4CAD-B0B8-9B1E898E939E.png" alt="START" class="start-image">
+                </button>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-back" id="btn-back-welcome" style="display: none;">
+                    <span class="icon">◀</span>
+                </button>
+                <button class="btn btn-sound">
+                    <span class="icon">🔊</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Écran 3: Ajout de joueurs -->
+    <div id="screen-players" class="screen">
+        <div class="background-pattern"></div>
+        <div class="foam-effect"></div>
+        <div class="screen-content">
+            <div class="header-logo">
+                <div class="brand-word brand-word-small">TORGNOLE</div>
+            </div>
+
+            <div class="players-container">
+                <h2 class="players-title">AJOUTER DES JOUEURS (MAX 10)</h2>
+                
+                <div class="players-list" id="players-list">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <div class="keyboard-section">
+                    <input type="text" id="player-input" class="player-input" placeholder="Nom du joueur" maxlength="20">
+                    <div class="keyboard">
+                        <div class="keyboard-row">
+                            <button class="key" data-key="Q">Q</button>
+                            <button class="key" data-key="W">W</button>
+                            <button class="key" data-key="E">E</button>
+                            <button class="key" data-key="R">R</button>
+                            <button class="key" data-key="T">T</button>
+                            <button class="key" data-key="Y">Y</button>
+                            <button class="key" data-key="U">U</button>
+                            <button class="key" data-key="I">I</button>
+                            <button class="key" data-key="O">O</button>
+                            <button class="key" data-key="P">P</button>
+                        </div>
+                        <div class="keyboard-row">
+                            <button class="key" data-key="A">A</button>
+                            <button class="key" data-key="S">S</button>
+                            <button class="key" data-key="D">D</button>
+                            <button class="key" data-key="F">F</button>
+                            <button class="key" data-key="G">G</button>
+                            <button class="key" data-key="H">H</button>
+                            <button class="key" data-key="J">J</button>
+                            <button class="key" data-key="K">K</button>
+                            <button class="key" data-key="L">L</button>
+                        </div>
+                        <div class="keyboard-row">
+                            <button class="key key-space" data-key=" ">⬆</button>
+                            <button class="key" data-key="W">W</button>
+                            <button class="key" data-key="X">X</button>
+                            <button class="key" data-key="C">C</button>
+                            <button class="key" data-key="V">V</button>
+                            <button class="key" data-key="B">B</button>
+                            <button class="key" data-key="N">N</button>
+                            <button class="key" data-key="M">M</button>
+                            <button class="key key-del" data-key="DEL">⌫</button>
+                        </div>
+                        <div class="keyboard-row">
+                            <button class="key key-space-large" data-key=" ">ESPACE</button>
+                            <button class="key key-enter" data-key="ENTER">Entrée</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-back" id="btn-back-players">
+                    <span class="icon">◀</span>
+                </button>
+                <button class="btn btn-primary" id="btn-start-game">SUIVANT</button>
+                <button class="btn btn-sound">
+                    <span class="icon">🔊</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Écran 4: Jeu en cours -->
+    <div id="screen-game" class="screen">
+        <div class="background-pattern"></div>
+        <div class="foam-effect"></div>
+        <div class="screen-content game-content">
+            <div class="game-info">
+                <div class="current-player">Joueur: <span id="current-player-name"></span></div>
+                <div class="difficulty-display">Mode: <span id="difficulty-display">MOYEN</span></div>
+                <div class="score-display">Question: <span id="current-question-num"></span>/<span id="total-questions"></span></div>
+            </div>
+
+            <div class="game-card">
+                <div class="challenge-card">
+                    <div class="challenge-title" id="game-challenge-title"></div>
+                    <div class="challenge-text" id="game-challenge-text"></div>
+                    <div class="challenge-options" id="game-challenge-options"></div>
+                    <div class="torgnole-count" id="game-torgnole-count" aria-live="polite"></div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary" id="btn-next-challenge">SUIVANT</button>
+                <button class="btn btn-sound">
+                    <span class="icon">🔊</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Écran 5: Fin du jeu -->
+    <div id="screen-end" class="screen">
+        <div class="background-pattern"></div>
+        <div class="foam-effect"></div>
+        <div class="screen-content end-content">
+            <div class="header-logo">
+                <img src="IMG_0291.png" alt="Logo Torgnole" class="logo-image logo-image-small">
+            </div>
+
+            <div class="end-card">
+                <h2 class="end-title">FIN DU JEU !</h2>
+                <div id="end-summary"></div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary" id="btn-restart">RECOMMENCER</button>
+                <button class="btn btn-sound">
+                    <span class="icon">🔊</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+        </div>
+    </div>
+</body>
+</html>
