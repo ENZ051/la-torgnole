@@ -41,7 +41,7 @@ la-torgnole/
 - Couleurs: Cyan (facile), Orange (moyen), Rose/Red (difficile)
 
 #### **Écran 3 - Ajout de Joueurs**
-- Champ de saisie avec clavier virtuel QWERTY
+- Champ de saisie avec le clavier natif du téléphone
 - Limite: 10 joueurs maximum
 - Chaque joueur reçoit un emoji de genre aléatoire (👨/👩)
 - Affichage numéroté avec bouton de suppression (×)

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>La Torgnole - Jeu de Torgnoles</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20260919-language-selector-v2">
 </head>
 <body>
     <div class="mobile-frame">
@@ -14,6 +14,9 @@
         <div class="background-pattern"></div>
         <div class="foam-effect"></div>
         <div class="screen-content">
+            <button class="mode-arrow mode-arrow-right" id="btn-open-culture" type="button" aria-label="Ouvrir le mode Culture">
+                <img src="photo-output (1).png" alt="" aria-hidden="true">
+            </button>
             <div class="header-logo">
                 <img src="IMG_0291.png" alt="Logo Torgnole" class="logo-image">
             </div>
@@ -35,6 +38,127 @@
         </div>
     </div>
 
+    <!-- Accueil du mode Culture -->
+    <div id="screen-culture-welcome" class="screen culture-screen">
+        <div class="culture-background culture-welcome-background"></div>
+        <div class="screen-content culture-welcome-content">
+            <button class="mode-arrow mode-arrow-left" id="btn-open-classic" type="button" aria-label="Revenir au mode classique">
+                <img src="photo-output (2).png" alt="" aria-hidden="true">
+            </button>
+            <button class="mode-arrow mode-arrow-right culture-imposteur-arrow" id="btn-open-imposteur" type="button" aria-label="Ouvrir le mode Imposteur">
+                <img src="photo-output (5).png" alt="" aria-hidden="true">
+            </button>
+            <div class="culture-start-panel">
+                <button class="start-image-button culture-start-button" id="btn-next-culture" type="button" aria-label="Démarrer le mode Culture">
+                    <img src="photo-output.png" alt="CULTURE" class="start-image">
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accueil du mode Imposteur -->
+    <div id="screen-imposteur-welcome" class="screen imposteur-screen">
+        <div class="imposteur-background imposteur-welcome-background"></div>
+        <div class="screen-content imposteur-welcome-content">
+            <button class="mode-arrow mode-arrow-left imposteur-culture-arrow" id="btn-open-culture-from-imposteur" type="button" aria-label="Revenir au mode Culture">
+                <img src="photo-output (3).png" alt="" aria-hidden="true">
+            </button>
+            <div class="imposteur-start-panel">
+                <button class="start-image-button imposteur-start-button" id="btn-next-imposteur" type="button" aria-label="Démarrer le mode Imposteur">
+                    <img src="photo-output (4).png" alt="IMPOSTEUR" class="start-image">
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Configuration du mode Imposteur -->
+    <div id="screen-imposteur-config" class="screen imposteur-screen">
+        <div class="imposteur-background imposteur-config-background"></div>
+        <div class="screen-content imposteur-config-content">
+            <button class="mode-arrow mode-arrow-left imposteur-culture-arrow" id="btn-back-imposteur-welcome" type="button" aria-label="Revenir à l’accueil Imposteur">
+                <img src="photo-output (3).png" alt="" aria-hidden="true">
+            </button>
+            <div class="imposteur-config-title">PRÉPARER LE BRAQUAGE</div>
+            <div class="imposteur-config-panel">
+                <label for="imposteur-player-count">Nombre de participants (max. 25)</label>
+                <input id="imposteur-player-count" class="imposteur-number-input" type="number" min="1" max="25" value="4">
+                <label for="imposteur-count">Nombre d’imposteurs (max. 7)</label>
+                <input id="imposteur-count" class="imposteur-number-input" type="number" min="1" max="7" value="1">
+                <div class="imposteur-names-title">Prénoms des participants</div>
+                <div id="imposteur-names-list" class="imposteur-names-list"></div>
+            </div>
+            <div class="button-group imposteur-config-actions">
+                <button class="btn imposteur-btn-primary" id="btn-launch-imposteur" type="button">LANCER</button>
+                <button class="btn imposteur-btn-back" id="btn-back-imposteur-config" type="button">RETOUR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Distribution secrète du mode Imposteur -->
+    <div id="screen-imposteur-distribution" class="screen imposteur-screen">
+        <div class="imposteur-background imposteur-config-background"></div>
+        <div class="screen-content imposteur-game-content">
+            <div class="imposteur-phase-title">CARTE SECRÈTE</div>
+            <div class="imposteur-secret-card">
+                <div class="imposteur-secret-player" id="imposteur-secret-player"></div>
+                <div class="imposteur-secret-word" id="imposteur-secret-word"></div>
+                <p id="imposteur-secret-instruction">Mémorise ton mot, puis passe le téléphone au joueur suivant.</p>
+            </div>
+            <button class="btn imposteur-btn-primary" id="btn-imposteur-next-secret" type="button">J’AI MÉMORISÉ</button>
+        </div>
+    </div>
+
+    <!-- Vote du mode Imposteur -->
+    <div id="screen-imposteur-vote" class="screen imposteur-screen">
+        <div class="imposteur-background imposteur-config-background"></div>
+        <div class="screen-content imposteur-game-content">
+            <div class="imposteur-phase-title" id="imposteur-vote-title">PHASE DE VOTE</div>
+            <div class="imposteur-voter" id="imposteur-voter"></div>
+            <div class="imposteur-vote-list" id="imposteur-vote-list"></div>
+            <button class="btn imposteur-btn-primary" id="btn-imposteur-submit-vote" type="button" disabled>VALIDER LE VOTE</button>
+        </div>
+    </div>
+
+    <!-- Résultat d’élimination du mode Imposteur -->
+    <div id="screen-imposteur-result" class="screen imposteur-screen">
+        <div class="imposteur-background imposteur-config-background"></div>
+        <div class="screen-content imposteur-game-content">
+            <div class="imposteur-result-card">
+                <div class="imposteur-phase-title">ÉLIMINATION</div>
+                <div id="imposteur-result-player"></div>
+                <div id="imposteur-result-role"></div>
+            </div>
+            <button class="btn imposteur-btn-primary" id="btn-imposteur-continue" type="button">CONTINUER</button>
+        </div>
+    </div>
+
+    <!-- Fin du mode Imposteur -->
+    <div id="screen-imposteur-end" class="screen imposteur-screen">
+        <div class="imposteur-background imposteur-config-background"></div>
+        <div class="screen-content imposteur-game-content">
+            <div class="imposteur-result-card">
+                <div class="imposteur-phase-title">FIN DE PARTIE</div>
+                <div id="imposteur-winner"></div>
+            </div>
+            <button class="btn imposteur-btn-primary" id="btn-imposteur-restart" type="button">RECOMMENCER</button>
+        </div>
+    </div>
+
+    <button class="language-trigger" id="language-trigger" type="button" aria-label="Changer de langue" aria-haspopup="dialog" aria-controls="language-modal">
+        <span id="active-language-flag" aria-hidden="true">🇫🇷</span>
+    </button>
+
+    <div class="language-modal" id="language-modal" role="dialog" aria-modal="true" aria-labelledby="language-modal-title" hidden>
+        <div class="language-modal-backdrop" data-language-close></div>
+        <div class="language-dialog">
+            <div class="language-dialog-header">
+                <h2 id="language-modal-title">Choisir une langue</h2>
+                <button class="language-close" type="button" data-language-close aria-label="Fermer">×</button>
+            </div>
+            <div class="language-options" id="language-options"></div>
+        </div>
+    </div>
+
     <!-- Écran 3: Ajout de joueurs -->
     <div id="screen-players" class="screen">
         <div class="background-pattern"></div>
@@ -51,49 +175,7 @@
                     <!-- Populated by JavaScript -->
                 </div>
 
-                <div class="keyboard-section">
-                    <input type="text" id="player-input" class="player-input" placeholder="Nom du joueur" maxlength="20">
-                    <div class="keyboard">
-                        <div class="keyboard-row">
-                            <button class="key" data-key="Q">Q</button>
-                            <button class="key" data-key="W">W</button>
-                            <button class="key" data-key="E">E</button>
-                            <button class="key" data-key="R">R</button>
-                            <button class="key" data-key="T">T</button>
-                            <button class="key" data-key="Y">Y</button>
-                            <button class="key" data-key="U">U</button>
-                            <button class="key" data-key="I">I</button>
-                            <button class="key" data-key="O">O</button>
-                            <button class="key" data-key="P">P</button>
-                        </div>
-                        <div class="keyboard-row">
-                            <button class="key" data-key="A">A</button>
-                            <button class="key" data-key="S">S</button>
-                            <button class="key" data-key="D">D</button>
-                            <button class="key" data-key="F">F</button>
-                            <button class="key" data-key="G">G</button>
-                            <button class="key" data-key="H">H</button>
-                            <button class="key" data-key="J">J</button>
-                            <button class="key" data-key="K">K</button>
-                            <button class="key" data-key="L">L</button>
-                        </div>
-                        <div class="keyboard-row">
-                            <button class="key key-space" data-key=" ">⬆</button>
-                            <button class="key" data-key="W">W</button>
-                            <button class="key" data-key="X">X</button>
-                            <button class="key" data-key="C">C</button>
-                            <button class="key" data-key="V">V</button>
-                            <button class="key" data-key="B">B</button>
-                            <button class="key" data-key="N">N</button>
-                            <button class="key" data-key="M">M</button>
-                            <button class="key key-del" data-key="DEL">⌫</button>
-                        </div>
-                        <div class="keyboard-row">
-                            <button class="key key-space-large" data-key=" ">ESPACE</button>
-                            <button class="key key-enter" data-key="ENTER">Entrée</button>
-                        </div>
-                    </div>
-                </div>
+                <input type="text" id="player-input" class="player-input" placeholder="Nom du joueur" maxlength="20" enterkeyhint="done">
             </div>
 
             <div class="button-group">
@@ -104,6 +186,24 @@
                 <button class="btn btn-sound">
                     <span class="icon">🔊</span>
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ajout de joueurs du mode Culture -->
+    <div id="screen-culture-players" class="screen culture-screen">
+        <div class="culture-background culture-players-background"></div>
+        <div class="screen-content culture-players-content">
+            <div class="culture-brand">TORGNOLE</div>
+            <div class="players-container culture-players-container">
+                <h2 class="players-title">AJOUTER DES JOUEURS (MAX 10)</h2>
+                <div class="players-list culture-players-list" id="culture-players-list"></div>
+                <input type="text" id="culture-player-input" class="player-input culture-player-input" placeholder="Nom du joueur" maxlength="20" enterkeyhint="done">
+            </div>
+            <div class="button-group">
+                <button class="btn btn-back culture-btn-back" id="btn-back-culture-players" type="button"><span class="icon">◀</span></button>
+                <button class="btn btn-primary culture-btn-primary" id="btn-start-culture-game" type="button">SUIVANT</button>
+                <button class="btn btn-sound culture-btn-sound" type="button"><span class="icon">🔊</span></button>
             </div>
         </div>
     </div>
@@ -123,7 +223,7 @@
                 <div class="challenge-card">
                     <div class="challenge-title" id="game-challenge-title"></div>
                     <div class="challenge-text" id="game-challenge-text"></div>
-                    <div class="challenge-options" id="game-challenge-options"></div>
+                    <div class="challenge-options" id="game-challenge-options" hidden></div>
                     <div class="torgnole-count" id="game-torgnole-count" aria-live="polite"></div>
                 </div>
             </div>
@@ -133,6 +233,24 @@
                 <button class="btn btn-sound">
                     <span class="icon">🔊</span>
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Écran placeholder du mode Culture -->
+    <div id="screen-culture-game" class="screen culture-screen">
+        <div class="culture-background culture-players-background"></div>
+        <div class="screen-content culture-game-content">
+            <div class="culture-card">
+                <div class="culture-card-player" id="culture-card-player"></div>
+                <div class="culture-card-question" id="culture-card-question"></div>
+                <div class="culture-card-answer" id="culture-card-answer" hidden></div>
+                <div class="culture-card-penalty" id="culture-card-penalty" hidden></div>
+            </div>
+            <div class="button-group">
+                <button class="btn btn-primary culture-btn-primary" id="btn-culture-action" type="button">Voir la réponse</button>
+                <button class="btn btn-back culture-btn-back" id="btn-culture-back-players" type="button">RETOUR</button>
+                <button class="btn btn-sound culture-btn-sound" type="button"><span class="icon">🔊</span></button>
             </div>
         </div>
     </div>
@@ -160,8 +278,10 @@
         </div>
     </div>
 
-    <script src="questions.js"></script>
-    <script src="app.js"></script>
+    <script src="questions.js?v=20260919-culture"></script>
+    <script src="culture-questions.js?v=20260919-integrated"></script>
+    <script src="imposteur-questions.js?v=20260919-imposteur-data"></script>
+    <script src="app.js?v=20260919-language-selector"></script>
         </div>
     </div>
 </body>
